@@ -1,0 +1,73 @@
+{
+  "name": "@yossefelnggar/nahw",
+  "version": "0.1.0",
+  "description": "Arabic number, plural and formatting utilities: correct plural agreement, gender polarity, counted phrases, relative time and Arabic dates. Zero dependencies.",
+  "keywords": [
+    "arabic",
+    "arabic-plural",
+    "plural",
+    "i18n",
+    "l10n",
+    "rtl",
+    "arabic-numbers",
+    "arabic-date",
+    "relative-time",
+    "formatting",
+    "arabic-utilities",
+    "arabic-pluralization",
+    "counted-nouns",
+    "arabic-grammar"
+  ],
+  "license": "MIT",
+  "author": "Yossef Elnggar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yossefelnggar/nahw.git"
+  },
+  "homepage": "https://github.com/yossefelnggar/nahw#readme",
+  "bugs": "https://github.com/yossefelnggar/nahw/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "FIXTURES.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "test": "node --test test/*.test.mjs",
+    "size": "node scripts/size.mjs",
+    "check": "npm run build && npm test && npm run fixtures && npm run size",
+    "fixtures": "node scripts/gen-fixtures.mjs",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
