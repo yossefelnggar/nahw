@@ -14,7 +14,7 @@ const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 
 test('package: metadata', () => {
   eq(pkg.name, '@yossefelnggar/nahw', 'name');
-  eq(pkg.version, '0.1.0', 'version');
+  eq(pkg.version, '0.1.1', 'version');
   eq(pkg.license, 'MIT', 'license');
   eq(pkg.author, 'Yossef Elnggar', 'author');
   eq(pkg.sideEffects, false, 'sideEffects');

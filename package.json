@@ -1,6 +1,6 @@
 {
   "name": "@yossefelnggar/nahw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Arabic number, plural and formatting utilities: correct plural agreement, gender polarity, counted phrases, relative time and Arabic dates. Zero dependencies.",
   "keywords": [
     "arabic",

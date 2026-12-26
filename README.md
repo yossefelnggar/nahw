@@ -29,7 +29,7 @@ npm install @yossefelnggar/nahw
 
 تعمل في المتصفح وفي Node 18 أو أحدث، بصيغتي ESM و CommonJS، ومعها ملفات تعريف TypeScript، وبلا أي اعتماديات.
 
-**الحجم الفعلي:** 4.37 كيلوبايت مضغوطة كما تُشحن، و3.33 كيلوبايت مضغوطة بعد التصغير.
+**الحجم الفعلي:** 4.54 كيلوبايت مضغوطة كما تُشحن، و3.33 كيلوبايت مضغوطة بعد التصغير.
 
 ### في المتصفح بلا خطوة بناء
 
@@ -134,7 +134,7 @@ MIT © يوسف النجار (Yossef Elnggar)
 
 ## In English
 
-Arabic number, plural and formatting utilities. Zero runtime dependencies, 4.37 KB gzipped as shipped (3.33 KB minified), ESM + CommonJS + TypeScript declarations, Node 18+ and the browser.
+Arabic number, plural and formatting utilities. Zero runtime dependencies, 4.54 KB gzipped as shipped (3.33 KB minified), ESM + CommonJS + TypeScript declarations, Node 18+ and the browser.
 
 ### Why this library exists
 
@@ -248,7 +248,7 @@ Options at a glance:
 ```
 src/        TypeScript source, one module per function plus shared numeral and digits modules
 dist/       built ESM (dist/esm) and CJS (dist/cjs), each with its own .d.ts
-test/       node:test suite, 75 tests and 3,190+ assertions
+test/       node:test suite, 76 tests and 6,390+ assertions
 FIXTURES.md input to output tables, generated from the built package, for review by eye
 examples/   quickstart.mjs, the block above, runnable as is
 ```

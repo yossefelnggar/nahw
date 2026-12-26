@@ -91,7 +91,7 @@ test('relativeTime: seconds through days floor, months and years round', () => {
   eq(relativeTime(at(3 * D + 3 * H), { now: NOW }), 'بعد 3 أيام', '3 days 3 hours is 3 days');
   eq(relativeTime(at(-(3 * D + 3 * H)), { now: NOW }), 'قبل 3 أيام', '3 days 3 hours ago');
   eq(relativeTime(at(3 * D + 23 * H), { now: NOW }), 'بعد 3 أيام', '3 days 23 hours is 3 days');
-  eq(relativeTime(at(59 * S + 999), { now: NOW }), 'بعد 59 ثانية', '59.999 seconds is 59');
+  eq(relativeTime(at(59 * S + 999), { now: NOW }), 'بعد دقيقة', '59.999 seconds rounds to the nearest second, which is a minute');
   eq(relativeTime(at(2 * H + 59 * M), { now: NOW }), 'بعد ساعتين', '2 hours 59 minutes is 2 hours');
   eq(relativeTime(at(6 * D + 23 * H), { now: NOW }), 'بعد 6 أيام', '6 days 23 hours is 6 days');
   eq(relativeTime(at(13 * D), { now: NOW }), 'بعد 13 يومًا', '13 days stays days');
@@ -104,6 +104,28 @@ test('relativeTime: seconds through days floor, months and years round', () => {
   eq(relativeTime(at(720 * D), { now: NOW }), 'بعد سنتين', '720 days is two years');
   eq(relativeTime(at(730 * D), { now: NOW }), 'بعد سنتين', '730 days is two years');
   eq(relativeTime(at(1095 * D), { now: NOW }), 'بعد 3 سنوات', 'three years');
+});
+
+test('relativeTime: an exact instant never loses a unit to millisecond drift', () => {
+  // The bug this guards: relativeTime(new Date(Date.now() + 13 * 86400000)) with
+  // no explicit `now` read «بعد 12 يومًا», because the caller's clock advanced a
+  // fraction of a millisecond before ours read it and the diff was floored.
+  const cases = [
+    [2 * D, 'يومين'],
+    [3 * D, '3 أيام'],
+    [13 * D, '13 يومًا'],
+    [29 * D, '29 يومًا'],
+    [30 * D, 'شهر'],
+    [45 * D, 'شهرين'],
+    [360 * D, 'سنة'],
+    [720 * D, 'سنتين'],
+  ];
+  for (const [offset, body] of cases) {
+    for (let i = 0; i < 200; i++) {
+      eq(relativeTime(new Date(Date.now() + offset)), `بعد ${body}`, `+${offset / D}d, iteration ${i}`);
+      eq(relativeTime(new Date(Date.now() - offset)), `قبل ${body}`, `-${offset / D}d, iteration ${i}`);
+    }
+  }
 });
 
 test('relativeTime: sub-minute', () => {

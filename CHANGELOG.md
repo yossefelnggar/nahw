@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+
+- **`relativeTime` lost a unit at exact instants.** `relativeTime(new Date(Date.now() + 13 * 86400000))`, called without an explicit `now`, could read «بعد 12 يومًا» instead of «بعد 13 يومًا»: the caller's clock advanced a fraction of a millisecond before the function read its own, and the millisecond diff was floored. The diff is now rounded to the nearest second before any unit is computed, so an exact instant keeps its unit. Up to half a second of clock drift is absorbed, in both directions.
+- The floors themselves are unchanged: 3 days 3 hours still reads «بعد 3 أيام»، 3 days 23 hours still «بعد 3 أيام»، and 29 days 23 hours still «بعد 29 يومًا».
+
+### Changed
+
+- `relativeTime` now works at whole-second granularity: a sub-second remainder rounds to the nearest second, so 59.999 seconds reads «دقيقة» rather than «59 ثانية». Anything under one second is still «الآن».
+- Regression test added: 8 exact offsets, 200 iterations each, forward and backward, asserting the same answer every time. It is the test that would have caught this.
+
 ## 0.1.0
 
 First release.

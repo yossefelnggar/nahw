@@ -21,10 +21,9 @@ interface UnitForms {
 }
 
 const SECOND = 1000;
-const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const MONTH = 30 * DAY;
+const SECONDS_PER_MINUTE = 60;
+const SECONDS_PER_HOUR = 3600;
+const SECONDS_PER_DAY = 86400;
 
 /**
  * Unit names per register.
@@ -85,6 +84,10 @@ function phrase(value: number, unit: UnitForms, digits: Digits): string {
  * because flooring them reads wrong («قبل سنة» for 720 days); 720 days reads
  * «بعد سنتين».
  *
+ * The diff is rounded to the nearest second before any unit is computed, so an
+ * exact instant keeps its unit even when the caller's clock and ours are read a
+ * fraction of a millisecond apart.
+ *
  * A month is 30 days and a year is 365 days, so output does not drift with
  * calendar month length. Days run 0 to 29, months 30 to 359, years from 360.
  *
@@ -115,18 +118,24 @@ export function relativeTime(input: Date | number | string, options: RelativeTim
 
   if (abs < SECOND) return 'الآن';
 
-  const days = Math.floor(abs / DAY);
+  // Every unit is computed from whole seconds. Rounding the millisecond diff to
+  // the nearest second keeps an exact instant exact: a caller who passes
+  // `new Date(Date.now() + 13 * 86400000)` and no `now` would otherwise lose a
+  // day to the fraction of a millisecond between their clock read and ours.
+  const totalSeconds = Math.round(abs / SECOND);
+  const days = Math.floor(totalSeconds / SECONDS_PER_DAY);
+
   let body: string;
 
-  if (abs < MINUTE) {
-    body = phrase(Math.floor(abs / SECOND), units.second, digits);
-  } else if (abs < HOUR) {
-    body = phrase(Math.floor(abs / MINUTE), units.minute, digits);
-  } else if (abs < DAY) {
-    body = phrase(Math.floor(abs / HOUR), units.hour, digits);
+  if (totalSeconds < SECONDS_PER_MINUTE) {
+    body = phrase(totalSeconds, units.second, digits);
+  } else if (totalSeconds < SECONDS_PER_HOUR) {
+    body = phrase(Math.floor(totalSeconds / SECONDS_PER_MINUTE), units.minute, digits);
+  } else if (totalSeconds < SECONDS_PER_DAY) {
+    body = phrase(Math.floor(totalSeconds / SECONDS_PER_HOUR), units.hour, digits);
   } else if (days < 30) {
     body = phrase(days, units.day, digits);
-  } else if (abs < 12 * MONTH) {
+  } else if (days < 360) {
     body = phrase(Math.max(1, Math.round(days / 30)), units.month, digits);
   } else {
     const years = Math.max(1, Math.round(days / 365));
